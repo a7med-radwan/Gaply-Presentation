@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="عرض تقديمي تفاعلي لمشروع Gaply - منصة ذكاء اصطناعي لتحليل الفجوة المهنية وتوجيه الخريجين، مقدمة من أحمد هيثم رضوان ضمن حاضنة UCAS للابتكار.">
+    <meta name="author" content="Ahmed Haitham Radwan">
+    <meta property="og:title" content="Gaply - عرض تقديمي تفاعلي">
+    <meta property="og:description" content="منصة ذكاء اصطناعي لتحليل الفجوة المهنية وتوجيه الخريجين">
     <title>مشروع Gaply - العرض التقديمي التفاعلي</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,15 +22,20 @@
 
     <!-- TOP HEADER -->
     <header>
-        <div class="header-left">
-            <div class="logo">Gaply <span>.</span></div>
-            <button class="btn-theme" onclick="toggleTheme()" title="تغيير الوضع الرسومي">
-                <span class="theme-icon">🌙</span>
-            </button>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-bar"></div>
         </div>
-        <div class="nav-info">
-            <span class="badge-live">عرض حي للمشروع</span>
-            <span>حاضنة UCAS للابتكار المهني</span>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo">Gaply <span>.</span></div>
+                <button class="btn-theme" onclick="toggleTheme()" title="تغيير الوضع الرسومي">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <div class="nav-info">
+                <span class="badge-live">عرض حي للمشروع</span>
+                <span class="nav-ucas">حاضنة UCAS للابتكار المهني</span>
+            </div>
         </div>
     </header>
 
@@ -239,15 +248,18 @@
             <button class="btn" id="next-btn" onclick="nextSlide()">التالي &larr;</button>
         </div>
 
-        <div class="dots-group" id="dots-container">
-            <!-- Dynamic Dots -->
+        <div class="controls-center">
+            <div class="dots-group" id="dots-container">
+                <!-- Dynamic Dots -->
+            </div>
+            <div class="slide-counter" id="slide-counter">١ / ٧</div>
         </div>
 
         <div class="instructions-tip">
             <span>استخدم الأسهم </span>
             <span class="key-btn">&rarr;</span>
             <span class="key-btn">&larr;</span>
-            <span>في لوحة المفاتيح للتنقل</span>
+            <span class="tip-text">للتنقل</span>
         </div>
     </div>
 </body>
