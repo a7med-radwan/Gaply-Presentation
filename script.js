@@ -33,12 +33,6 @@ function updateControls() {
 
 // Keep RTL logic: Left arrow key goes forward, Right goes backward
 function goToSlide(index) {
-    const direction = index > currentSlideIndex ? 1 : -1;
-    const container = document.querySelector('.presentation-container');
-    if (container) {
-        container.style.setProperty('--slide-direction', direction);
-    }
-
     slides[currentSlideIndex].classList.remove('active');
     currentSlideIndex = index;
     slides[currentSlideIndex].classList.add('active');
