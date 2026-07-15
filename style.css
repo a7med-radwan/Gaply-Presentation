@@ -164,15 +164,13 @@ header {
     grid-template-columns: 1.15fr 1.85fr;
     gap: 35px;
     padding: 20px 40px;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    transform: translateX(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .slide.active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(0);
 }
 
 /* Left Side: Content Box */
@@ -188,7 +186,22 @@ header {
     position: relative;
     overflow-y: auto;
     max-height: calc(100vh - 165px);
-    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Animation state when inactive (fast, clean exit transition) */
+    transform: translateX(calc(var(--slide-direction, 1) * 120px));
+    opacity: 0;
+    transition: transform 0.4s ease, 
+                opacity 0.4s ease,
+                background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slide.active .slide-text {
+    transform: translateX(0);
+    opacity: 1;
+    /* Entry transition is slow and cinematic */
+    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .slide-text::before {
@@ -200,6 +213,28 @@ header {
     height: 4px;
     background: linear-gradient(to left, var(--primary), transparent);
 }
+
+/* Staggered entry animation for items inside slide-text */
+.slide-text > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.4s ease, 
+                opacity 0.4s ease;
+}
+
+.slide.active .slide-text > * {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Specific staggered delays for direct children */
+.slide.active .slide-text > *:nth-child(1) { transition-delay: 0.1s; }
+.slide.active .slide-text > *:nth-child(2) { transition-delay: 0.2s; }
+.slide.active .slide-text > *:nth-child(3) { transition-delay: 0.3s; }
+.slide.active .slide-text > *:nth-child(4) { transition-delay: 0.4s; }
+.slide.active .slide-text > *:nth-child(5) { transition-delay: 0.5s; }
 
 .slide-number {
     font-family: 'Outfit', sans-serif;
@@ -237,7 +272,31 @@ header {
     padding-right: 20px;
     position: relative;
     line-height: 1.7;
+    
+    /* Reset state for sub-staggering */
+    opacity: 0;
+    transform: translateY(18px);
+    transition: transform 0.3s ease, 
+                opacity 0.3s ease;
 }
+
+.slide.active .feature-list li {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 1.0s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stagger delays for list items */
+.slide.active .feature-list li:nth-child(1) { transition-delay: 0.35s; }
+.slide.active .feature-list li:nth-child(2) { transition-delay: 0.42s; }
+.slide.active .feature-list li:nth-child(3) { transition-delay: 0.49s; }
+.slide.active .feature-list li:nth-child(4) { transition-delay: 0.56s; }
+.slide.active .feature-list li:nth-child(5) { transition-delay: 0.63s; }
+.slide.active .feature-list li:nth-child(6) { transition-delay: 0.7s; }
+.slide.active .feature-list li:nth-child(7) { transition-delay: 0.77s; }
+.slide.active .feature-list li:nth-child(8) { transition-delay: 0.84s; }
+.slide.active .feature-list li:nth-child(9) { transition-delay: 0.91s; }
 
 .feature-list li::before {
     content: "✦";
@@ -265,7 +324,21 @@ header {
     overflow: hidden;
     box-shadow: inset 0 0 30px rgba(0, 0, 0, var(--shadow-opacity));
     position: relative;
-    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Animation state when inactive */
+    transform: translateX(calc(var(--slide-direction, 1) * -120px));
+    opacity: 0;
+    transition: transform 0.4s ease, 
+                opacity 0.4s ease,
+                background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slide.active .slide-visual {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .slide-visual img {
@@ -275,11 +348,25 @@ header {
     border: 1px solid var(--border-color);
     box-shadow: 0 15px 40px rgba(0,0,0,var(--shadow-opacity));
     object-fit: contain;
-    transition: transform 0.4s ease, border-color 0.3s ease;
+    
+    /* Animation state when slide inactive */
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.4s ease, 
+                opacity 0.4s ease,
+                border-color 0.3s ease;
+}
+
+.slide.active .slide-visual img {
+    transform: scale(1);
+    opacity: 1;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, 
+                opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+                border-color 0.3s ease;
 }
 
 .slide-visual:hover img {
-    transform: scale(1.02);
+    transform: scale(1.03) !important;
 }
 
 /* Tabs for multi images */
@@ -302,7 +389,18 @@ header {
     border-radius: 10px;
     z-index: 5;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    
+    /* Animation state when inactive */
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.25s, 
+                opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.25s,
+                background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.slide.active .visual-tabs {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .tab-btn {
@@ -347,8 +445,10 @@ header {
     object-fit: contain;
     opacity: 0;
     visibility: hidden;
-    transform: scale(0.96);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(0.92);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                visibility 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .tab-img.active {
@@ -477,6 +577,15 @@ header {
         page-break-after: always !important;
         padding: 30px !important;
         transform: none !important;
+    }
+
+    .slide-text, .slide-visual, .slide-text > *, .feature-list li, .slide-visual img, .visual-tabs, .tab-img {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+        transition: none !important;
+        transition-delay: 0s !important;
+        animation: none !important;
     }
 
     .slide-text {
